@@ -15,6 +15,7 @@ while(True):
                 break
             if name == "":
                 print("姓名不能为空")
+                continue
             while(True):
                 try:
                     score = int(input("请输入成绩:").strip())
@@ -25,13 +26,20 @@ while(True):
                     print("成绩只能在0-100区间内")
                     continue
                 records.append([name,score])
+                break
     elif choice == "2":
+        if len(records) == 0:
+            print("暂无成绩记录。")
+            continue
         print("查看明细:")
         for record in records:
             name = record[0]
             score = record[1]
             print(f"name : {name},score : {score}")
     elif choice == "3":
+        if len(records) == 0:
+                print("暂无成绩记录。")
+                continue
         print("查看统计:")
         scores = []
         passed_count = 0
